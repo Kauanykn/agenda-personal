@@ -1,26 +1,10 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <title>Editar Agendamento</title>
-  <style>
-    body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 0 16px; }
-    label { display: block; font-size: 13px; color: #888; margin-bottom: 4px; margin-top: 16px; }
-    input, select, textarea {
-      width: 100%; padding: 8px 10px; border: 1px solid #ddd;
-      border-radius: 6px; font-size: 14px; box-sizing: border-box;
-    }
-    .btn { padding: 8px 20px; border-radius: 6px; border: 1px solid #ddd;
-           cursor: pointer; font-size: 14px; text-decoration: none; }
-    .btn-primary { background: #3B8BD4; color: #fff; border-color: #3B8BD4; }
-    .erro { color: red; font-size: 12px; margin-top: 4px; }
-  </style>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('content')
   <h1 style="font-size:20px; font-weight:500; margin-bottom:8px">Editar agendamento</h1>
   <a href="{{ route('agendamentos.index') }}" style="font-size:13px; color:#888">← Voltar</a>
 
-  <form method="POST" action="{{ route('agendamentos.update', $agendamento) }}" style="margin-top: 24px">
+  <form method="POST" action="{{ route('agendamentos.update', $agendamento) }}" style="margin-top:24px; max-width:500px">
     @csrf
     @method('PUT')
 
@@ -67,10 +51,9 @@
     <label>Observações</label>
     <textarea name="observacoes" rows="3">{{ $agendamento->observacoes }}</textarea>
 
-    <div style="margin-top: 24px; display: flex; gap: 8px;">
+    <div style="margin-top:24px; display:flex; gap:8px">
       <button type="submit" class="btn btn-primary">Salvar alterações</button>
       <a href="{{ route('agendamentos.index') }}" class="btn">Cancelar</a>
     </div>
   </form>
-</body>
-</html>
+@endsection
