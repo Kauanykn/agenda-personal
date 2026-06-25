@@ -8,14 +8,7 @@ Route::get('/', function () {
     return redirect()->route('agendamentos.index');
 });
 
-// Todas as rotas CRUD de agendamentos
-// Isso cria automaticamente:
-// GET    /agendamentos         → index()
-// GET    /agendamentos/create  → create()
-// POST   /agendamentos         → store()
-// GET    /agendamentos/{id}/edit → edit()
-// PUT    /agendamentos/{id}    → update()
-// DELETE /agendamentos/{id}    → destroy()
+
 Route::resource('agendamentos', AgendamentoController::class);
 
 Route::resource('clientes', ClienteController::class);
